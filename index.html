@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3:42 AM // OUR LITTLE CORNER — Nidheella &amp; Emptik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Rich Cosmic Y2K Twilight + Nostalgic Lavender-Pink OS Palette */
+      --bg-deep: #150C28;
+      --bg-plum: #241342;
+      --grid-neon: rgba(235, 184, 255, 0.14);
+      --grid-bright: rgba(255, 105, 180, 0.16);
+      --win-cream: #FFF9F2;
+      --win-lavender: #F6E6FF;
+      --bar-gold: #FFD166;
+      --bar-gold-stripe: #FFE7A3;
+      --hot-pink: #FF5CA8;
+      --deep-rose: #E6398A;
+      --electric-cyan: #7BF1F9;
+      --ink: #1B0F33;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 92, 168, 0.25), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(123, 241, 249, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(190, 125, 255, 0.28), transparent 48%),
+        linear-gradient(var(--grid-neon) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, var(--grid-neon) 1.5px, transparent 1.5px),
+        linear-gradient(180deg, #160C2A 0%, #261447 52%, #1A0F33 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px, 100% 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* Subtle CRT scanline texture overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 80;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.08) 0px,
+        rgba(0, 0, 0, 0.08) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0.45;
+    }
+
+    .font-pixel { font-family: 'Press Start 2P', monospace; }
+    .font-vt { font-family: 'VT323', monospace; }
+    .font-body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Authentic Y2K Window Chrome with Luminous Depth */
+    .y2k-window {
+      background: var(--win-cream);
+      border: 3px solid var(--ink);
+      border-radius: 10px;
+      box-shadow:
+        0 18px 45px rgba(8, 3, 20, 0.65),
+        7px 7px 0px var(--ink),
+        12px 12px 0px rgba(255, 92, 168, 0.55);
+      overflow: hidden;
+      animation: windowReveal 0.42s cubic-bezier(0.2, 1.15, 0.35, 1);
+    }
+
+    .y2k-titlebar {
+      background: repeating-linear-gradient(
+        90deg,
+        var(--bar-gold) 0px,
+        var(--bar-gold) 7px,
+        var(--bar-gold-stripe) 7px,
+        var(--bar-gold-stripe) 14px
+      );
+      border-bottom: 3px solid var(--ink);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .win-dots span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: var(--win-cream);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: var(--ink);
+    }
+
+    /* Tactile Mechanical Y2K Buttons */
+    .pixel-btn {
+      background: var(--bar-gold);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 8px;
+      box-shadow: 0 4px 0 var(--ink);
+      font-family: 'Press Start 2P', monospace;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      user-select: none;
+    }
+
+    .pixel-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--ink);
+      filter: brightness(1.04);
+    }
+
+    .pixel-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .pixel-btn-pink {
+      background: linear-gradient(180deg, #FF74B7 0%, #FF4B9E 100%);
+      color: #FFF9F2;
+    }
+
+    .pixel-btn-cyan {
+      background: linear-gradient(180deg, #9BF8FF 0%, #63E6F2 100%);
+      color: var(--ink);
+    }
+
+    .pixel-btn-cream {
+      background: #FFF9F2;
+      color: var(--ink);
+    }
+
+    /* Retro Stat Meter */
+    .stat-track {
+      height: 14px;
+      background: #EAD9F9;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 1.5px;
+    }
+
+    .stat-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        #FF5CA8 0px,
+        #FF5CA8 8px,
+        #FF8AC2 8px,
+        #FF8AC2 14px
+      );
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes windowReveal {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(255, 92, 168, 0.45), 0 4px 0 var(--ink); }
+      50% { box-shadow: 0 0 32px rgba(255, 209, 102, 0.85), 0 4px 0 var(--ink); }
+    }
+
+    @keyframes catRage {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-5px, -3px) rotate(-3deg); }
+      40% { transform: translate(5px, -2px) rotate(3deg); }
+      60% { transform: translate(-4px, 2px) rotate(-2deg); }
+      80% { transform: translate(4px, -1px) rotate(2deg); }
+    }
+
+    @keyframes cookieShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-14deg) scale(1.1); }
+      50% { transform: rotate(14deg) scale(1.15); }
+      75% { transform: rotate(-8deg) scale(1.06); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .animate-bob { animation: floatBob 3.2s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
+    .animate-cat-rage { animation: catRage 0.35s ease-in-out; }
+    .animate-cookie-shake { animation: cookieShake 0.45s ease-in-out; }
+
+    canvas {
+      image-rendering: pixelated;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen selection:bg-[#FF5CA8] selection:text-white">
+  <!-- Fullscreen Stardust, Petals & Confetti Layer -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- ========================================================= -->
+  <!-- COSMIC Y2K BACKGROUND ORNAMENTS                           -->
+  <!-- ========================================================= -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- Glowing Ringed Saturn Planet -->
+    <svg viewBox="0 0 110 70" class="w-24 sm:w-32 absolute top-16 right-4 sm:right-12 opacity-90 animate-bob">
+      <defs>
+        <radialGradient id="planetGrad" cx="35%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#FFB3D9"/>
+          <stop offset="55%" stop-color="#FF5CA8"/>
+          <stop offset="100%" stop-color="#7B2CBF"/>
+        </radialGradient>
+      </defs>
+      <circle cx="55" cy="35" r="19" fill="url(#planetGrad)" stroke="#1B0F33" stroke-width="3"/>
+      <ellipse cx="55" cy="35" rx="42" ry="11" fill="none" stroke="#FFD166" stroke-width="3.5" transform="rotate(-16 55 35)"/>
+      <ellipse cx="55" cy="35" rx="36" ry="8" fill="none" stroke="#7BF1F9" stroke-width="1.5" transform="rotate(-16 55 35)"/>
+    </svg>
+
+    <!-- Pixel Sparkles -->
+    <svg viewBox="0 0 32 32" class="w-7 h-7 absolute top-28 left-6 opacity-80 animate-bob" style="animation-delay: 0.4s;">
+      <path d="M16 1 L19 13 L31 16 L19 19 L16 31 L13 19 L1 16 L13 13 Z" fill="#FFD166"/>
+    </svg>
+    <svg viewBox="0 0 32 32" class="w-6 h-6 absolute bottom-24 left-10 opacity-75 animate-bob" style="animation-delay: 1.1s;">
+      <path d="M16 1 L19 13 L31 16 L19 19 L16 31 L13 19 L1 16 L13 13 Z" fill="#7BF1F9"/>
+    </svg>
+    <svg viewBox="0 0 32 32" class="w-8 h-8 absolute bottom-20 right-10 opacity-80 animate-bob" style="animation-delay: 1.7s;">
+      <path d="M16 1 L19 13 L31 16 L19 19 L16 31 L13 19 L1 16 L13 13 Z" fill="#FF5CA8"/>
+    </svg>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- INSERT COIN / PRESS START AUDIO GATEWAY OVERLAY           -->
+  <!-- ========================================================= -->
+  <div id="boot-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#120824]/95 backdrop-blur-md">
+    <div class="y2k-window w-full max-w-lg">
+      <div class="y2k-titlebar">
+        <span class="font-pixel text-[10px] sm:text-xs text-[#1B0F33]">EMPTIK_OS // 3:42 AM CARTRIDGE</span>
+        <div class="win-dots flex gap-1"><span>_</span><span>□</span><span>×</span></div>
+      </div>
+
+      <div class="p-6 sm:p-8 text-center space-y-6 bg-gradient-to-b from-[#FFF9F2] to-[#F6E6FF]">
+        <!-- Dual Mini Pixel Icons -->
+        <div class="flex items-center justify-center gap-4">
+          <div class="w-16 h-16 bg-[#FFE1F0] border-3 border-[#1B0F33] rounded-lg flex items-center justify-center shadow-[4px_4px_0_#FF5CA8] animate-bob">
+            <span class="text-3xl">🌙</span>
+          </div>
+          <span class="font-pixel text-sm text-[#FF5CA8]">♥</span>
+          <div class="w-16 h-16 bg-[#DFFBFF] border-3 border-[#1B0F33] rounded-lg flex items-center justify-center shadow-[4px_4px_0_#7BF1F9] animate-bob" style="animation-delay: 0.4s;">
+            <span class="text-3xl">🎧</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="inline-block bg-[#1B0F33] text-[#FFD166] font-pixel text-[9px] px-3 py-1.5 rounded">
+            PRIVATE TRANSMISSION FOR ARYAN (EMPTIK)
+          </div>
+          <h1 class="font-pixel text-base sm:text-xl text-[#1B0F33] leading-relaxed pt-1">
+            3:42 AM // OUR LITTLE CORNER
+          </h1>
+          <p class="text-sm sm:text-base font-semibold text-[#4A356B] max-w-md mx-auto">
+            Best experienced with sound on. Turn up your volume a little—there's a late-night soundtrack waiting inside.
+          </p>
+        </div>
+
+        <div class="pt-1 space-y-3">
+          <button onclick="bootExperience(true)" class="pixel-btn pixel-btn-pink w-full py-4 px-5 text-xs sm:text-sm animate-pulse-glow">
+            ▶ PRESS START (WITH SOUND)
+          </button>
+          <button onclick="bootExperience(false)" class="block mx-auto font-pixel text-[9px] text-[#5E4785] hover:text-[#1B0F33] underline cursor-pointer">
+            enter silently (mute audio)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TOP PERSISTENT OS NAVIGATION & SOUNDTRACK BAR             -->
+  <!-- ========================================================= -->
+  <header class="relative z-30 bg-[#1B0F33]/90 backdrop-blur-md border-b-2 border-[#FF5CA8]/45 px-3 sm:px-6 py-2.5 text-[#FFF9F2]">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="bg-[#FF5CA8] text-[#FFF9F2] font-pixel text-[9px] px-2.5 py-1 rounded border border-[#FFF9F2]/40">
+          03:42 AM
+        </span>
+        <span class="font-pixel text-[9px] sm:text-[11px] tracking-wide text-[#FFD166]">
+          NIDHEELLA <span class="text-[#FF5CA8]">♥</span> EMPTIK
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="music-mood-label" class="hidden md:inline-block font-vt text-lg text-[#7BF1F9] mr-1">
+          ♪ 3AM Lo-Fi Rhodes
+        </span>
+        <button onclick="toggleMusic()" id="music-toggle-btn" class="pixel-btn pixel-btn-cyan px-3 py-1.5 text-[9px] flex items-center gap-1.5">
+          <span id="music-status-icon">♫</span>
+          <span id="music-status-text">MUSIC: ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5-Act Clean Progress Switcher -->
+    <nav class="max-w-5xl mx-auto mt-2.5 pt-2 border-t border-white/15 grid grid-cols-5 gap-1.5">
+      <button onclick="goAct(1)" id="act-tab-1" class="act-tab py-1.5 px-1 rounded font-pixel text-[8px] sm:text-[9px] border-2 border-[#1B0F33] bg-[#FFD166] text-[#1B0F33] truncate">
+        1. DUO
+      </button>
+      <button onclick="goAct(2)" id="act-tab-2" class="act-tab py-1.5 px-1 rounded font-pixel text-[8px] sm:text-[9px] border-2 border-[#1B0F33] bg-[#2D1A52] text-[#EBD8FF] truncate">
+        2. ARCADE
+      </button>
+      <button onclick="goAct(3)" id="act-tab-3" class="act-tab py-1.5 px-1 rounded font-pixel text-[8px] sm:text-[9px] border-2 border-[#1B0F33] bg-[#2D1A52] text-[#EBD8FF] truncate">
+        3. 3AM REEL
+      </button>
+      <button onclick="goAct(4)" id="act-tab-4" class="act-tab py-1.5 px-1 rounded font-pixel text-[8px] sm:text-[9px] border-2 border-[#1B0F33] bg-[#2D1A52] text-[#FF8AC2] truncate">
+        4. CAT DEPT
+      </button>
+      <button onclick="goAct(5)" id="act-tab-5" class="act-tab py-1.5 px-1 rounded font-pixel text-[8px] sm:text-[9px] border-2 border-[#1B0F33] bg-[#2D1A52] text-[#EBD8FF] truncate">
+        5. KEEPSAKE
+      </button>
+    </nav>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN STAGE                                                -->
+  <!-- ========================================================= -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-3 sm:px-6 py-6 sm:py-8">
+    <div class="w-full max-w-5xl">
+
+      <!-- ===================================================== -->
+      <!-- ACT 1: CHARACTER SELECT & ROOFTOP PIXEL REUNION       -->
+      <!-- ===================================================== -->
+      <section id="act-1" class="y2k-window">
+        <div class="y2k-titlebar">
+          <span class="font-pixel text-[9px] sm:text-xs text-[#1B0F33]">ACT_01 // CO-OP CHARACTER ROSTER</span>
+          <div class="win-dots flex gap-1"><span>_</span><span>□</span><span>×</span></div>
+        </div>
+
+        <div class="p-4 sm:p-7 space-y-6">
+          <!-- Nidheella's Opening Greeting Banner -->
+          <div class="bg-[#F6E6FF] border-3 border-[#1B0F33] rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 shadow-[4px_4px_0_#FF5CA8]">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 bg-[#FFE1F0] border-3 border-[#1B0F33] rounded-lg flex items-center justify-center shrink-0 overflow-hidden">
+              <!-- Detailed Pixel Portrait of Nidheella -->
+              <svg viewBox="0 0 32 32" class="w-20 h-20 sm:w-24 sm:h-24 animate-bob" shape-rendering="crispEdges">
+                <rect x="6" y="4" width="20" height="23" fill="#231138"/>
+                <rect x="5" y="8" width="22" height="18" fill="#231138"/>
+                <!-- Face -->
+                <rect x="9" y="9" width="14" height="13" fill="#FFD8B8"/>
+                <rect x="10" y="22" width="12" height="2" fill="#FFD8B8"/>
+                <!-- Bangs -->
+                <rect x="8" y="6" width="16" height="4" fill="#231138"/>
+                <rect x="9" y="10" width="3" height="2" fill="#231138"/>
+                <rect x="20" y="10" width="3" height="2" fill="#231138"/>
+                <!-- Golden Star Hair Clip -->
+                <rect x="9" y="7" width="3" height="3" fill="#FFD166"/>
+                <rect x="10" y="6" width="1" height="5" fill="#FFF9F2"/>
+                <!-- Expressive Eyes -->
+                <rect x="11" y="13" width="2" height="3" fill="#1B0F33"/>
+                <rect x="19" y="13" width="2" height="3" fill="#1B0F33"/>
+                <rect x="11" y="13" width="1" height="1" fill="#FFFFFF"/>
+                <rect x="19" y="13" width="1" height="1" fill="#FFFFFF"/>
+                <!-- Warm Blush -->
+                <rect x="9" y="16" width="2" height="1" fill="#FF5CA8"/>
+                <rect x="21" y="16" width="2" height="1" fill="#FF5CA8"/>
+                <!-- Smile -->
+                <rect x="14" y="18" width="4" height="1" fill="#1B0F33"/>
+                <rect x="13" y="17" width="1" height="1" fill="#1B0F33"/>
+                <rect x="18" y="17" width="1" height="1" fill="#1B0F33"/>
+                <!-- Cozy Pink Sweater + Tiny Heart -->
+                <rect x="7" y="24" width="18" height="8" fill="#FF5CA8"/>
+                <rect x="10" y="24" width="12" height="8" fill="#FF8AC2"/>
+                <rect x="14" y="26" width="4" height="3" fill="#FFD166"/>
+              </svg>
+            </div>
+
+            <div class="space-y-1.5 text-center sm:text-left">
+              <div class="font-pixel text-[9px] text-[#E6398A]">PLAYER 01 // NIDHEELLA SAYS:</div>
+              <p class="font-body text-base sm:text-lg font-bold text-[#1B0F33] leading-snug">
+                "Hey Emptik... it's 3:42 AM again. While the rest of the world is asleep, I made a small place just for the two of us. Ready to play?"
+              </p>
+            </div>
+          </div>
+
+          <!-- Dual Character Roster Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- NIDHEELLA CARD -->
+            <div class="bg-white border-3 border-[#1B0F33] rounded-lg p-4 space-y-3 shadow-[4px_4px_0_#FFD166]">
+              <div class="flex items-center justify-between border-b-2 border-[#1B0F33] pb-2.5">
+                <div>
+                  <span class="bg-[#FF5CA8] text-white font-pixel text-[8px] px-2 py-0.5 rounded">PLAYER 01</span>
+                  <h2 class="font-pixel text-xs sm:text-sm text-[#1B0F33] mt-1">NIDHEELLA</h2>
+                </div>
+                <span class="font-vt text-xl text-[#E6398A] font-bold">Class: Night Dreamer</span>
+              </div>
+
+              <div class="space-y-2 text-sm font-semibold">
+                <div class="font-pixel text-[9px] text-[#E6398A]">SPECIAL ABILITIES:</div>
+                <ul class="space-y-1.5 text-[#1B0F33]">
+                  <li class="flex items-center gap-2"><span class="text-[#FF5CA8]">♥</span> Excessive affection</li>
+                  <li class="flex items-center gap-2"><span class="text-[#FF5CA8]">✦</span> Unnecessary overthinking</li>
+                  <li class="flex items-center gap-2"><span class="text-[#FF5CA8]">⌘</span> Secret late-night projects</li>
+                  <li class="flex items-center gap-2"><span class="text-[#FF5CA8]">!</span> Weakness: <span class="underline decoration-[#FF5CA8] decoration-2">One particular boy</span></li>
+                </ul>
+              </div>
+
+              <div class="pt-1 space-y-1.5">
+                <div>
+                  <div class="flex justify-between font-pixel text-[8px] mb-1"><span>AFFECTION OUTPUT</span><span>100%</span></div>
+                  <div class="stat-track"><div class="stat-fill" style="width: 100%;"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-pixel text-[8px] mb-1"><span>OVERTHINKING</span><span>94%</span></div>
+                  <div class="stat-track"><div class="stat-fill" style="width: 94%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- EMPTIK (ARYAN) CARD -->
+            <div class="bg-white border-3 border-[#1B0F33] rounded-lg p-4 space-y-3 shadow-[4px_4px_0_#7BF1F9]">
+              <div class="flex items-center justify-between border-b-2 border-[#1B0F33] pb-2.5">
+                <div class="flex items-center gap-3">
+                  <!-- Pixel Portrait of Emptik -->
+                  <svg viewBox="0 0 32 32" class="w-12 h-12 bg-[#DFFBFF] border-2 border-[#1B0F33] rounded shrink-0" shape-rendering="crispEdges">
+                    <rect x="8" y="6" width="16" height="6" fill="#1B0F33"/>
+                    <rect x="9" y="10" width="14" height="12" fill="#F5CFAF"/>
+                    <rect x="6" y="11" width="3" height="7" fill="#FF5CA8"/>
+                    <rect x="23" y="11" width="3" height="7" fill="#FF5CA8"/>
+                    <rect x="8" y="5" width="16" height="2" fill="#FF5CA8"/>
+                    <rect x="11" y="14" width="2" height="2" fill="#1B0F33"/>
+                    <rect x="19" y="14" width="2" height="2" fill="#1B0F33"/>
+                    <rect x="14" y="19" width="5" height="1" fill="#1B0F33"/>
+                    <rect x="18" y="18" width="1" height="1" fill="#1B0F33"/>
+                    <rect x="7" y="23" width="18" height="9" fill="#2E1D52"/>
+                    <rect x="12" y="23" width="8" height="9" fill="#FFD166"/>
+                  </svg>
+                  <div>
+                    <span class="bg-[#7BF1F9] text-[#1B0F33] font-pixel text-[8px] px-2 py-0.5 rounded border border-[#1B0F33]">PLAYER 02</span>
+                    <h2 class="font-pixel text-xs sm:text-sm text-[#1B0F33] mt-1">EMPTIK (ARYAN)</h2>
+                  </div>
+                </div>
+                <button onclick="triggerCassetteEasterEgg()" title="Click cassette" class="bg-[#FFD166] border-2 border-[#1B0F33] px-2 py-1 rounded text-sm hover:scale-110 transition cursor-pointer">
+                  📼
+                </button>
+              </div>
+
+              <div class="space-y-1.5 text-sm font-semibold text-[#1B0F33]">
+                <div>• <span class="text-[#E6398A]">Sleep schedule:</span> Broken.</div>
+                <div>• <span class="text-[#E6398A]">Scrolling ability:</span> Legendary.</div>
+                <div>• <span class="text-[#E6398A]">Social battery:</span> Unpredictable.</div>
+                <div>• <span class="text-[#E6398A]">Special ability:</span> Staying awake for absolutely no reason.</div>
+              </div>
+
+              <div id="cassette-note" class="bg-[#F6E6FF] border border-[#1B0F33]/30 rounded px-2.5 py-1.5 font-vt text-lg text-[#3D2566]">
+                ♪ 99% battery, 0% sleep, 100% Slim Shady energy.
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Pixel-Art Rooftop Reunion Bridge -->
+          <div class="bg-[#1B0F33] border-3 border-[#1B0F33] rounded-lg p-4 space-y-3 text-[#FFF9F2]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-pixel text-[9px] text-[#7BF1F9]">3:42 AM ROOFTOP // WALK EMPTIK TO NIDHEELLA</span>
+              <span id="rooftop-badge" class="font-pixel text-[8px] bg-[#FFD166] text-[#1B0F33] px-2.5 py-1 rounded">
+                USE ◀ ▶ OR TAP BUTTONS
+              </span>
+            </div>
+
+            <canvas id="rooftop-canvas" width="600" height="175" class="w-full h-40 sm:h-44 rounded border-2 border-[#FF5CA8]/60 bg-[#150C28]"></canvas>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button onclick="nudgeRooftopPlayer(-28)" class="pixel-btn pixel-btn-cream px-4 py-2 text-xs">◀</button>
+                <button onclick="nudgeRooftopPlayer(28)" class="pixel-btn pixel-btn-cream px-4 py-2 text-xs">▶</button>
+                <button onclick="autoWalkRooftop()" class="pixel-btn pixel-btn-cyan px-3.5 py-2 text-[9px]">
+                  AUTO-MEET ♥
+                </button>
+              </div>
+
+              <button id="act1-next-btn" onclick="goAct(2)" class="pixel-btn pixel-btn-pink px-5 py-2.5 text-[9px] sm:text-[10px]">
+                ENTER 3:42 AM ARCADE ➔
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- ACT 2: THE 3:42 AM ARCADE (GAMES A, B, C)             -->
+      <!-- ===================================================== -->
+      <section id="act-2" class="hidden y2k-window">
+        <div class="y2k-titlebar">
+          <span class="font-pixel text-[9px] sm:text-xs text-[#1B0F33]">ACT_02 // 3:42 AM ARCADE CABINET</span>
+          <div class="flex items-center gap-2">
+            <span id="arcade-stars-badge" class="font-pixel text-[8px] bg-[#1B0F33] text-[#FFD166] px-2.5 py-1 rounded">
+              STARS: 0 / 3
+            </span>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-4">
+          <!-- 3 Clean Game Selector Tabs -->
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="selectArcadeGame('A')" id="tab-game-A" class="pixel-btn py-2.5 px-2 text-[8px] sm:text-[9px]">
+              A: CATCH HEARTS
+            </button>
+            <button onclick="selectArcadeGame('B')" id="tab-game-B" class="pixel-btn pixel-btn-cream py-2.5 px-2 text-[8px] sm:text-[9px]">
+              B: STAY AWAKE
+            </button>
+            <button onclick="selectArcadeGame('C')" id="tab-game-C" class="pixel-btn pixel-btn-cream py-2.5 px-2 text-[8px] sm:text-[9px]">
+              C: FIND HER
+            </button>
+          </div>
+
+          <!-- GAME A: CATCH THE HEARTS -->
+          <div id="arcade-view-A" class="bg-white border-3 border-[#1B0F33] rounded-lg p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-pixel text-[9px] sm:text-[10px] text-[#E6398A]">CATCH 7 HEARTS (AVOID "READ" RECEIPTS)</span>
+              <span id="score-game-a" class="font-pixel text-[9px] bg-[#FFD166] px-2.5 py-1 rounded border border-[#1B0F33]">
+                HEARTS: 0 / 7
+              </span>
+            </div>
+
+            <canvas id="canvas-a" width="560" height="230" class="w-full h-52 sm:h-56 rounded border-2 border-[#1B0F33] bg-[#21113D] touch-none"></canvas>
+
+            <div id="win-banner-a" class="hidden bg-[#FFD166] border-2 border-[#1B0F33] rounded-lg p-3 text-center font-body font-bold text-sm sm:text-base text-[#1B0F33]">
+              "Wow. You collected all these hearts. Unfortunately, someone already has yours."
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex gap-2">
+                <button onclick="shiftPlayerA(-42)" class="pixel-btn pixel-btn-cream px-5 py-2.5 text-xs">◀</button>
+                <button onclick="shiftPlayerA(42)" class="pixel-btn pixel-btn-cream px-5 py-2.5 text-xs">▶</button>
+              </div>
+              <button onclick="initGameA()" class="pixel-btn pixel-btn-cyan px-4 py-2 text-[9px]">
+                RESET GAME
+              </button>
+            </div>
+          </div>
+
+          <!-- GAME B: DON'T FALL ASLEEP -->
+          <div id="arcade-view-B" class="hidden bg-white border-3 border-[#1B0F33] rounded-lg p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-pixel text-[9px] sm:text-[10px] text-[#1B0F33]">SURVIVE 12s OF FALLING ZZZ CLOUDS</span>
+              <span id="timer-game-b" class="font-pixel text-[9px] bg-[#7BF1F9] px-2.5 py-1 rounded border border-[#1B0F33]">
+                AWAKE: 0.0s / 12s
+              </span>
+            </div>
+
+            <canvas id="canvas-b" width="560" height="230" class="w-full h-52 sm:h-56 rounded border-2 border-[#1B0F33] bg-[#140B26] touch-none"></canvas>
+
+            <div id="status-banner-b" class="bg-[#F6E6FF] border-2 border-[#1B0F33] rounded-lg p-2.5 text-center font-pixel text-[9px] text-[#E6398A]">
+              Dodge ZZZ clouds &amp; grab ☕ espresso shots!
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex gap-2">
+                <button onclick="shiftPlayerB(-44)" class="pixel-btn pixel-btn-cream px-5 py-2.5 text-xs">◀</button>
+                <button onclick="shiftPlayerB(44)" class="pixel-btn pixel-btn-cream px-5 py-2.5 text-xs">▶</button>
+              </div>
+              <button onclick="initGameB()" class="pixel-btn px-4 py-2 text-[9px]">
+                START / RETRY
+              </button>
+            </div>
+          </div>
+
+          <!-- GAME C: FIND NIDHEELLA (LANTERN FOG MAZE) -->
+          <div id="arcade-view-C" class="hidden bg-white border-3 border-[#1B0F33] rounded-lg p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-pixel text-[9px] sm:text-[10px] text-[#E6398A]">GUIDE YOUR LANTERN THROUGH THE NIGHT MAZE</span>
+              <span class="font-pixel text-[8px] bg-[#FFD166] px-2.5 py-1 rounded border border-[#1B0F33]">
+                ARROWS / D-PAD
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 py-1">
+              <canvas id="canvas-c" width="270" height="270" class="w-60 h-60 rounded border-3 border-[#1B0F33] bg-[#140B26]"></canvas>
+
+              <div class="flex flex-col items-center gap-2">
+                <button onclick="stepMaze(0, -1)" class="pixel-btn pixel-btn-cream w-13 h-11 px-4 text-xs">▲</button>
+                <div class="flex gap-2">
+                  <button onclick="stepMaze(-1, 0)" class="pixel-btn pixel-btn-cream w-13 h-11 px-4 text-xs">◀</button>
+                  <button onclick="stepMaze(0, 1)" class="pixel-btn pixel-btn-cream w-13 h-11 px-4 text-xs">▼</button>
+                  <button onclick="stepMaze(1, 0)" class="pixel-btn pixel-btn-cream w-13 h-11 px-4 text-xs">▶</button>
+                </div>
+                <button onclick="initGameC()" class="pixel-btn pixel-btn-cyan px-3.5 py-2 text-[8px] mt-2">
+                  RESET MAZE
+                </button>
+              </div>
+            </div>
+
+            <div id="win-banner-c" class="hidden bg-[#FFD166] border-2 border-[#1B0F33] rounded-lg p-3 text-center font-body font-bold text-sm sm:text-base text-[#1B0F33]">
+              "Achievement unlocked: Found the person who made this entire world for you."
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center pt-1">
+            <button onclick="goAct(1)" class="pixel-btn pixel-btn-cream px-4 py-2.5 text-[9px]">
+              ← BACK
+            </button>
+            <button onclick="goAct(3)" class="pixel-btn pixel-btn-pink px-5 py-3 text-[9px] sm:text-[10px]">
+              OPEN 3:42 AM REELS ➔
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- ACT 3: THE 3:42 AM DOOMSCROLL REEL & THE LOVE LETTER  -->
+      <!-- ===================================================== -->
+      <section id="act-3" class="hidden y2k-window">
+        <div class="y2k-titlebar">
+          <span class="font-pixel text-[9px] sm:text-xs text-[#1B0F33]">ACT_03 // 3AM_DOOMSCROLL.REEL</span>
+          <div class="win-dots flex gap-1"><span>_</span><span>□</span><span>×</span></div>
+        </div>
+
+        <div class="p-4 sm:p-7 flex flex-col items-center space-y-5 bg-gradient-to-b from-[#FFF9F2] to-[#F6E6FF]">
+          <!-- Vertical Retro-Futuristic Reel Deck -->
+          <div id="reel-deck-card" class="w-full max-w-lg bg-white border-3 border-[#1B0F33] rounded-xl shadow-[7px_7px_0_#FF5CA8] overflow-hidden transition-all duration-500">
+            <div class="bg-[#1B0F33] text-[#FFF9F2] px-4 py-2.5 flex items-center justify-between font-pixel text-[8px] sm:text-[9px]">
+              <span id="reel-author" class="text-[#7BF1F9]">@nidheella.3am</span>
+              <span id="reel-counter" class="text-[#FFD166]">REEL 1 / 4</span>
+            </div>
+
+            <div id="reel-stage" class="p-5 sm:p-7 min-h-[360px] flex flex-col justify-between transition-all duration-500">
+              <!-- Rendered dynamically by JS -->
+            </div>
+
+            <div class="bg-[#FFF9F2] border-t-3 border-[#1B0F33] px-4 py-3 flex items-center justify-between gap-2">
+              <button onclick="changeReel(-1)" class="pixel-btn pixel-btn-cream px-3.5 py-2 text-[8px] sm:text-[9px]">
+                ▲ PREV
+              </button>
+
+              <button onclick="heartReel()" id="reel-heart-btn" class="font-pixel text-[9px] text-[#E6398A] px-2 py-1 rounded hover:bg-[#FFE1F0] transition cursor-pointer">
+                ♥ DOUBLE-TAP
+              </button>
+
+              <button onclick="changeReel(1)" id="reel-scroll-btn" class="pixel-btn px-4 py-2 text-[8px] sm:text-[9px]">
+                SCROLL ▼
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full flex justify-between items-center">
+            <button onclick="goAct(2)" class="pixel-btn pixel-btn-cream px-4 py-2.5 text-[9px]">
+              ← BACK
+            </button>
+            <button onclick="goAct(4)" class="pixel-btn pixel-btn-pink px-5 py-3 text-[9px] sm:text-[10px]">
+              PROCEED TO DESK #01 ➔
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- ACT 4: THE CAT REJECTION DEPARTMENT 🐈                -->
+      <!-- ===================================================== -->
+      <section id="act-4" class="hidden y2k-window relative">
+        <div class="y2k-titlebar">
+          <span class="font-pixel text-[9px] sm:text-xs text-[#1B0F33]">THE CAT REJECTION DEPARTMENT — DESK #01 🐈</span>
+          <div class="win-dots flex gap-1"><span>_</span><span>□</span><span>×</span></div>
+        </div>
+
+        <div id="cat-arena" class="p-5 sm:p-8 text-center space-y-5 relative min-h-[430px] flex flex-col justify-center bg-gradient-to-b from-[#FFF9F2] to-[#FFE8F4]">
+          <!-- Grumpy Bureaucratic Cat Behind Office Desk -->
+          <div class="mx-auto flex flex-col items-center">
+            <div id="cat-dialogue-box" class="bg-[#FFD166] border-2 border-[#1B0F33] rounded-lg px-4 py-2 font-pixel text-[9px] sm:text-[10px] text-[#1B0F33] mb-2 shadow-[3px_3px_0_#1B0F33]">
+              DESK #01 OPEN. PRESENTING OFFICIAL FORM...
+            </div>
+
+            <svg id="cat-officer-svg" viewBox="0 0 80 68" class="w-36 h-32 animate-bob" shape-rendering="crispEdges">
+              <!-- Puffed Ears -->
+              <polygon points="18,28 16,8 32,22" fill="#FFF9F2" stroke="#1B0F33" stroke-width="2.5"/>
+              <polygon points="62,28 64,8 48,22" fill="#FFF9F2" stroke="#1B0F33" stroke-width="2.5"/>
+              <polygon points="20,24 19,13 28,21" fill="#FF8AC2"/>
+              <polygon points="60,24 61,13 52,21" fill="#FF8AC2"/>
+              <!-- Cat Head -->
+              <rect x="18" y="20" width="44" height="30" rx="3" fill="#FFF9F2" stroke="#1B0F33" stroke-width="2.5"/>
+              <!-- Eyes (Default Gold -> Angry Red on hover) -->
+              <rect id="cat-eye-l" x="26" y="29" width="6" height="6" fill="#FFD166"/>
+              <rect id="cat-eye-r" x="48" y="29" width="6" height="6" fill="#FFD166"/>
+              <rect x="28" y="30" width="2.5" height="4" fill="#1B0F33"/>
+              <rect x="50" y="30" width="2.5" height="4" fill="#1B0F33"/>
+              <!-- Happy Heart Eyes (Shown on Yes) -->
+              <g id="cat-heart-eyes" class="hidden">
+                <text x="24" y="36" font-size="11" fill="#FF4B9E">♥</text>
+                <text x="46" y="36" font-size="11" fill="#FF4B9E">♥</text>
+              </g>
+              <!-- Angry Eyebrows -->
+              <g id="cat-angry-brows" class="hidden">
+                <line x1="23" y1="24" x2="34" y2="29" stroke="#1B0F33" stroke-width="3.5"/>
+                <line x1="57" y1="24" x2="46" y2="29" stroke="#1B0F33" stroke-width="3.5"/>
+              </g>
+              <!-- Nose, Mouth & Whiskers -->
+              <rect x="38" y="37" width="4" height="2.5" fill="#FF5CA8"/>
+              <rect x="35" y="41" width="10" height="2" fill="#1B0F33"/>
+              <line x1="10" y1="34" x2="18" y2="35" stroke="#1B0F33" stroke-width="2"/>
+              <line x1="62" y1="35" x2="70" y2="34" stroke="#1B0F33" stroke-width="2"/>
+              <!-- Crooked Office Tie -->
+              <polygon points="38,50 42,50 44,56 36,56" fill="#FF4B9E" stroke="#1B0F33" stroke-width="1.5"/>
+              <!-- Office Desk + Coffee Mug + Stamp Pad -->
+              <rect x="6" y="52" width="68" height="14" fill="#FF5CA8" stroke="#1B0F33" stroke-width="2.5"/>
+              <rect x="13" y="45" width="7" height="7" fill="#7BF1F9" stroke="#1B0F33" stroke-width="1.5"/>
+              <rect x="58" y="48" width="10" height="4" fill="#FFD166" stroke="#1B0F33" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <div class="inline-block mx-auto bg-[#1B0F33] text-[#FFD166] font-pixel text-[10px] sm:text-xs px-4 py-1.5 rounded">
+            IMPORTANT QUESTION
+          </div>
+
+          <h2 class="font-body font-extrabold text-2xl sm:text-3xl text-[#1B0F33] max-w-xl mx-auto leading-snug">
+            "Would you like to accept this extremely cute girl?"
+          </h2>
+
+          <div class="pt-3 flex flex-wrap items-center justify-center gap-6 min-h-[96px] relative">
+            <button id="yes-accept-btn" onclick="handleYesAccepted()" class="pixel-btn pixel-btn-pink px-7 py-4 text-xs sm:text-sm z-20 animate-pulse-glow">
+              YES, OBVIOUSLY ♡
+            </button>
+
+            <button id="no-dodge-btn" onmouseenter="dodgeNoButton(event)" ontouchstart="dodgeNoButton(event)" onclick="dodgeNoButton(event)" class="pixel-btn pixel-btn-cream px-5 py-3 text-xs z-20">
+              No
+            </button>
+          </div>
+        </div>
+
+        <!-- Accepted Banner -->
+        <div id="cat-approved-banner" class="hidden p-6 bg-[#1B0F33] text-[#FFF9F2] border-t-3 border-[#1B0F33] text-center space-y-4">
+          <div class="font-pixel text-xs sm:text-sm text-[#FFD166]">
+            ★ OFFICIALLY STAMPED &amp; APPROVED BY DESK #01 ★
+          </div>
+          <p class="font-body text-base sm:text-lg text-[#F6E6FF] max-w-lg mx-auto">
+            The grumpy cat has retired with a full bowl of treats. Welcome to your permanent VIP spot in Nidheella's corner of the world!
+          </p>
+          <button onclick="goAct(5)" class="pixel-btn pixel-btn-cyan px-6 py-3.5 text-[10px] sm:text-xs">
+            OPEN KEEPSAKE CORNER ➔
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- ACT 5: FORTUNE COOKIE MACHINE & RETRO Y2K GUESTBOOK   -->
+      <!-- ===================================================== -->
+      <section id="act-5" class="hidden space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+
+          <!-- 3:42 AM FORTUNE COOKIE MACHINE -->
+          <div class="md:col-span-5 y2k-window">
+            <div class="y2k-titlebar">
+              <span class="font-pixel text-[9px] text-[#1B0F33]">FORTUNE_MACHINE.EXE</span>
+              <div class="win-dots flex gap-1"><span>×</span></div>
+            </div>
+
+            <div class="p-5 text-center space-y-4 bg-gradient-to-b from-[#FFF9F2] to-[#F6E6FF]">
+              <div class="font-pixel text-[9px] text-[#E6398A]">3:42 AM LUCKY DISPENSER</div>
+
+              <div id="fortune-cookie-box" class="mx-auto w-28 h-28 bg-white border-3 border-[#1B0F33] rounded-xl flex items-center justify-center shadow-[4px_4px_0_#FFD166]">
+                <svg viewBox="0 0 32 32" class="w-20 h-20" shape-rendering="crispEdges">
+                  <rect x="8" y="10" width="16" height="12" fill="#FFD166"/>
+                  <rect x="6" y="12" width="20" height="8" fill="#FFD166"/>
+                  <rect x="10" y="14" width="12" height="5" fill="#E09F3E"/>
+                  <rect x="13" y="9" width="6" height="3" fill="#FFF9F2"/>
+                </svg>
+              </div>
+
+              <div class="bg-white border-2 border-[#1B0F33] rounded-lg p-4 min-h-[92px] flex items-center justify-center shadow-[3px_3px_0_#FF5CA8]">
+                <p id="fortune-output" class="font-body font-bold text-base text-[#1B0F33] leading-snug">
+                  "Someone thinks you're ridiculously cute."
+                </p>
+              </div>
+
+              <button onclick="crackFortune()" class="pixel-btn pixel-btn-pink w-full py-3.5 text-[9px] sm:text-[10px]">
+                CRACK FORTUNE COOKIE ✦
+              </button>
+            </div>
+          </div>
+
+          <!-- RETRO Y2K GUESTBOOK -->
+          <div class="md:col-span-7 y2k-window">
+            <div class="y2k-titlebar">
+              <span class="font-pixel text-[9px] text-[#1B0F33]">RETRO_GUESTBOOK.EXE</span>
+              <div class="win-dots flex gap-1"><span>_</span><span>×</span></div>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="font-pixel text-[9px] text-[#1B0F33]">SIGN NIDHEELLA'S GUESTBOOK:</span>
+                <span class="font-vt text-lg text-[#E6398A]">Leave your mark ♥</span>
+              </div>
+
+              <div class="bg-[#F6E6FF] border-2 border-[#1B0F33] rounded-lg p-3.5 space-y-3">
+                <textarea id="guestbook-input" rows="2" placeholder="Write a message back to Nidheella..." class="w-full bg-white border-2 border-[#1B0F33] rounded p-2.5 text-sm font-semibold text-[#1B0F33] focus:outline-none"></textarea>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <!-- Pixel Stamp Picker -->
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-pixel text-[8px]">STAMP:</span>
+                    <button type="button" onclick="pickStamp('♥')" class="gb-stamp px-2 py-1 border-2 border-[#1B0F33] rounded bg-[#FFD166] text-xs cursor-pointer">♥</button>
+                    <button type="button" onclick="pickStamp('🐾')" class="gb-stamp px-2 py-1 border-2 border-[#1B0F33] rounded bg-white text-xs cursor-pointer">🐾</button>
+                    <button type="button" onclick="pickStamp('★')" class="gb-stamp px-2 py-1 border-2 border-[#1B0F33] rounded bg-white text-xs cursor-pointer">★</button>
+                    <button type="button" onclick="pickStamp('📼')" class="gb-stamp px-2 py-1 border-2 border-[#1B0F33] rounded bg-white text-xs cursor-pointer">📼</button>
+                    <button type="button" onclick="pickStamp('👑')" class="gb-stamp px-2 py-1 border-2 border-[#1B0F33] rounded bg-white text-xs cursor-pointer">👑</button>
+                  </div>
+
+                  <!-- Signature Selector -->
+                  <select id="guestbook-signature" class="bg-white border-2 border-[#1B0F33] rounded px-2 py-1 text-xs font-bold text-[#1B0F33]">
+                    <option value="~ Emptik (Sleep-Deprived)">~ Emptik (Sleep-Deprived)</option>
+                    <option value="~ Aryan, CEO of 3:42 AM">~ Aryan, CEO of 3:42 AM</option>
+                    <option value="~ Your Favorite Night Owl">~ Your Favorite Night Owl</option>
+                    <option value="~ Certified Cat Dept. VIP">~ Certified Cat Dept. VIP</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="addGuestbookEntry()" class="pixel-btn px-4 py-2.5 text-[9px] flex-1">
+                    POST TO WALL ✎
+                  </button>
+                  <button onclick="copyKeepsakeNote()" id="copy-keepsake-btn" class="pixel-btn pixel-btn-cyan px-3.5 py-2.5 text-[8px] sm:text-[9px]">
+                    COPY KEEPSAKE NOTE TO SEND HER
+                  </button>
+                </div>
+              </div>
+
+              <div id="guestbook-wall" class="space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. DYNAMIC LO-FI RHODES + MUSIC BOX SYNTH ENGINE
+    // =========================================================
+    let audioCtx = null;
+    let musicOn = false;
+    let musicInterval = null;
+    let musicMode = 'chill'; // 'chill' | 'swell' | 'celebrate'
+    let stepIndex = 0;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, type, duration, vol, delay = 0) {
+      if (!musicOn) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function playSfx(type) {
+      if (!musicOn) return;
+      if (type === 'click') {
+        playTone(660, 'square', 0.06, 0.03);
+        playTone(880, 'square', 0.07, 0.025, 0.03);
+      } else if (type === 'heart') {
+        playTone(784, 'triangle', 0.12, 0.05);
+        playTone(1046.5, 'sine', 0.18, 0.05, 0.06);
+      } else if (type === 'hiss') {
+        playTone(480, 'sawtooth', 0.12, 0.06);
+        playTone(860, 'sawtooth', 0.16, 0.065, 0.07);
+        playTone(310, 'triangle', 0.22, 0.06, 0.16);
+      } else if (type === 'fanfare') {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, idx) => {
+          playTone(n, 'triangle', 0.28, 0.055, idx * 0.09);
+        });
+      }
+    }
+
+    // Lush 4-chord progression (Fmaj7 -> Em7 -> Dm7 -> Cmaj7) with Rhodes + Music Box
+    const chords = [
+      { bass: 87.31, notes: [349.23, 440.00, 523.25, 659.25] }, // Fmaj7
+      { bass: 82.41, notes: [329.63, 392.00, 493.88, 587.33] }, // Em7
+      { bass: 73.42, notes: [293.66, 349.23, 440.00, 523.25] }, // Dm7
+      { bass: 65.41, notes: [261.63, 329.63, 392.00, 493.88] }  // Cmaj7
+    ];
+
+    function startSoundtrack() {
+      if (musicInterval) clearInterval(musicInterval);
+      musicInterval = setInterval(() => {
+        if (!musicOn) return;
+        const chord = chords[Math.floor(stepIndex / 4) % chords.length];
+        const beatInBar = stepIndex % 4;
+
+        // Warm Heartbeat Sub-bass on beat 0
+        if (beatInBar === 0) {
+          playTone(chord.bass, 'sine', 1.4, musicMode === 'swell' ? 0.065 : 0.045);
+          // Warm Rhodes chord pad
+          const padVol = musicMode === 'swell' ? 0.024 : 0.014;
+          chord.notes.forEach(n => playTone(n, 'triangle', 1.5, padVol));
+        }
+
+        // Delicate Music Box Bell Arpeggio
+        const bellNote = chord.notes[beatInBar % chord.notes.length] * (musicMode === 'swell' ? 2 : 1);
+        playTone(bellNote, 'sine', 0.55, musicMode === 'swell' ? 0.032 : 0.02);
+
+        if (musicMode === 'celebrate' && beatInBar % 2 === 1) {
+          playTone(bellNote * 1.5, 'triangle', 0.3, 0.025, 0.15);
+        }
+
+        stepIndex++;
+      }, 460);
+    }
+
+    function setMusicMood(mode, label) {
+      musicMode = mode;
+      const el = document.getElementById('music-mood-label');
+      if (el) el.textContent = label;
+    }
+
+    function bootExperience(enableSound) {
+      musicOn = enableSound;
+      updateMusicButtonUI();
+      if (musicOn) {
+        getAudioCtx();
+        playSfx('fanfare');
+        startSoundtrack();
+      }
+      document.getElementById('boot-overlay').classList.add('hidden');
+      drawRooftopScene();
+    }
+
+    function toggleMusic() {
+      musicOn = !musicOn;
+      updateMusicButtonUI();
+      if (musicOn) {
+        getAudioCtx();
+        playSfx('click');
+        startSoundtrack();
+      } else if (musicInterval) {
+        clearInterval(musicInterval);
+      }
+    }
+
+    function updateMusicButtonUI() {
+      document.getElementById('music-status-text').textContent = musicOn ? 'MUSIC: ON' : 'MUSIC: OFF';
+      document.getElementById('music-status-icon').textContent = musicOn ? '♫' : '✕';
+    }
+
+    // =========================================================
+    // 2. 5-ACT NAVIGATION CONTROLLER
+    // =========================================================
+    let currentAct = 1;
+
+    function goAct(actNum) {
+      playSfx('click');
+      currentAct = actNum;
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`act-${i}`).classList.toggle('hidden', i !== actNum);
+        const tab = document.getElementById(`act-tab-${i}`);
+        if (i === actNum) {
+          tab.style.backgroundColor = '#FFD166';
+          tab.style.color = '#1B0F33';
+        } else {
+          tab.style.backgroundColor = '#2D1A52';
+          tab.style.color = i === 4 ? '#FF8AC2' : '#EBD8FF';
+        }
+      }
+
+      if (actNum === 1) {
+        setMusicMood('chill', '♪ 3AM Lo-Fi Rhodes');
+        drawRooftopScene();
+      } else if (actNum === 2) {
+        setMusicMood('chill', '♪ 3AM Arcade Synth');
+        selectArcadeGame(activeArcade);
+      } else if (actNum === 3) {
+        renderReelCard();
+      } else if (actNum === 4) {
+        setMusicMood('chill', '♪ Cat Dept. Bureaucracy');
+      } else if (actNum === 5) {
+        setMusicMood('celebrate', '♪ Starlight Music Box');
+      }
+    }
+
+    // =========================================================
+    // 3. ACT 1: CASSETTE EASTER EGG & ROOFTOP REUNION BRIDGE
+    // =========================================================
+    const cassetteLines = [
+      '♪ 99% battery, 0% sleep, 100% Slim Shady energy.',
+      '♪ "Will the real Emptik please stay awake?" (Spoiler: he always does.)',
+      '♪ Now playing: 3:42 AM beats & questionable sleep choices.'
+    ];
+    let cassetteIdx = 0;
+
+    function triggerCassetteEasterEgg() {
+      playSfx('heart');
+      cassetteIdx = (cassetteIdx + 1) % cassetteLines.length;
+      document.getElementById('cassette-note').textContent = cassetteLines[cassetteIdx];
+    }
+
+    const roofCanvas = document.getElementById('rooftop-canvas');
+    const roofCtx = roofCanvas.getContext('2d');
+    let roofEmpX = 95;
+    const roofNidX = 470;
+    let roofJoined = false;
+    let shootingStar = null;
+
+    function drawPixelCharacter(ctx, x, y, hairColor, outfitColor, headphones) {
+      ctx.fillStyle = hairColor;
+      ctx.fillRect(x, y, 22, 8);
+      ctx.fillStyle = '#FFD8B8';
+      ctx.fillRect(x + 2, y + 6, 18, 13);
+      ctx.fillStyle = '#1B0F33';
+      ctx.fillRect(x + 6, y + 10, 2.5, 3);
+      ctx.fillRect(x + 14, y + 10, 2.5, 3);
+      if (headphones) {
+        ctx.fillStyle = '#FF5CA8';
+        ctx.fillRect(x - 2, y + 7, 3, 8);
+        ctx.fillRect(x + 21, y + 7, 3, 8);
+      }
+      ctx.fillStyle = outfitColor;
+      ctx.fillRect(x + 2, y + 19, 18, 13);
+      ctx.fillStyle = '#1B0F33';
+      ctx.fillRect(x + 5, y + 32, 4, 6);
+      ctx.fillRect(x + 13, y + 32, 4, 6);
+    }
+
+    function drawRooftopScene() {
+      roofCtx.clearRect(0, 0, 600, 175);
+
+      // Starry 3:42 AM Skyline
+      const stars = [[45,25],[120,40],[210,18],[310,32],[390,22],[520,36],[565,18],[165,58],[435,54]];
+      stars.forEach(([sx, sy], i) => {
+        roofCtx.fillStyle = i % 2 === 0 ? '#FFD166' : '#7BF1F9';
+        roofCtx.fillRect(sx, sy, 3, 3);
+      });
+
+      // Crescent Moon
+      roofCtx.fillStyle = '#FFD166';
+      roofCtx.beginPath();
+      roofCtx.arc(530, 38, 14, 0, Math.PI * 2);
+      roofCtx.fill();
+      roofCtx.fillStyle = '#150C28';
+      roofCtx.beginPath();
+      roofCtx.arc(536, 34, 12, 0, Math.PI * 2);
+      roofCtx.fill();
+
+      // Shooting Star if reunited
+      if (shootingStar && shootingStar.life > 0) {
+        roofCtx.strokeStyle = '#FFD166';
+        roofCtx.lineWidth = 2.5;
+        roofCtx.beginPath();
+        roofCtx.moveTo(shootingStar.x, shootingStar.y);
+        roofCtx.lineTo(shootingStar.x - 45, shootingStar.y - 18);
+        roofCtx.stroke();
+        shootingStar.x += 12;
+        shootingStar.y += 4.5;
+        shootingStar.life--;
+        requestAnimationFrame(drawRooftopScene);
+      }
+
+      // Rooftop Bridge & Fairy Lights
+      roofCtx.fillStyle = '#2B174D';
+      roofCtx.fillRect(0, 136, 600, 39);
+      roofCtx.fillStyle = '#FF5CA8';
+      roofCtx.fillRect(0, 134, 600, 3);
+
+      for (let lx = 20; lx < 600; lx += 38) {
+        roofCtx.fillStyle = lx % 76 === 0 ? '#FFD166' : '#7BF1F9';
+        roofCtx.fillRect(lx, 126, 4, 4);
+      }
+
+      // Draw Emptik & Nidheella
+      drawPixelCharacter(roofCtx, roofEmpX, 96, '#1B0F33', '#3A2466', true);
+      drawPixelCharacter(roofCtx, roofNidX, 96, '#231138', '#FF5CA8', false);
+
+      if (roofJoined) {
+        roofCtx.fillStyle = '#FF5CA8';
+        roofCtx.font = '18px "Press Start 2P"';
+        roofCtx.fillText('♥', roofEmpX + 24, 86);
+      }
+    }
+
+    function nudgeRooftopPlayer(dx) {
+      roofEmpX = Math.max(24, Math.min(roofNidX - 30, roofEmpX + dx));
+      if (!roofJoined && roofEmpX >= roofNidX - 36) {
+        roofJoined = true;
+        shootingStar = { x: 140, y: 20, life: 36 };
+        playSfx('fanfare');
+        launchParticles('hearts', 35);
+        document.getElementById('rooftop-badge').textContent = '★ REUNITED AT 3:42 AM!';
+      } else {
+        playSfx('click');
+      }
+      drawRooftopScene();
+    }
+
+    function autoWalkRooftop() {
+      if (roofJoined) return;
+      const interval = setInterval(() => {
+        if (roofEmpX < roofNidX - 34) {
+          nudgeRooftopPlayer(18);
+        } else {
+          clearInterval(interval);
+        }
+      }, 45);
+    }
+
+    // =========================================================
+    // 4. ACT 2: THE 3:42 AM ARCADE (GAMES A, B, C)
+    // =========================================================
+    let activeArcade = 'A';
+    let arcadeAnimId = null;
+    const completedGames = { A: false, B: false, C: false };
+
+    function markGameStar(code) {
+      if (!completedGames[code]) {
+        completedGames[code] = true;
+        const count = Object.values(completedGames).filter(Boolean).length;
+        document.getElementById('arcade-stars-badge').textContent = `STARS: ${count} / 3`;
+        launchParticles('hearts', 40);
+      }
+    }
+
+    function selectArcadeGame(code) {
+      playSfx('click');
+      activeArcade = code;
+      ['A', 'B', 'C'].forEach(g => {
+        document.getElementById(`arcade-view-${g}`).classList.toggle('hidden', g !== code);
+        const btn = document.getElementById(`tab-game-${g}`);
+        btn.className = g === code
+          ? 'pixel-btn py-2.5 px-2 text-[8px] sm:text-[9px]'
+          : 'pixel-btn pixel-btn-cream py-2.5 px-2 text-[8px] sm:text-[9px]';
+      });
+      if (code === 'A') initGameA();
+      if (code === 'B') initGameB();
+      if (code === 'C') initGameC();
+    }
+
+    // --- GAME A: CATCH THE HEARTS ---
+    const canvasA = document.getElementById('canvas-a');
+    const ctxA = canvasA.getContext('2d');
+    let playerAX = 250;
+    let itemsA = [];
+    let heartsCaughtA = 0;
+
+    function shiftPlayerA(dx) {
+      playerAX = Math.max(12, Math.min(504, playerAX + dx));
+    }
+
+    function initGameA() {
+      playerAX = 250;
+      itemsA = [];
+      heartsCaughtA = 0;
+      document.getElementById('score-game-a').textContent = 'HEARTS: 0 / 7';
+      document.getElementById('win-banner-a').classList.add('hidden');
+      if (arcadeAnimId) cancelAnimationFrame(arcadeAnimId);
+      loopGameA();
+    }
+
+    function loopGameA() {
+      if (currentAct !== 2 || activeArcade !== 'A') return;
+      ctxA.clearRect(0, 0, 560, 230);
+
+      if (Math.random() < 0.05 && heartsCaughtA < 7) {
+        const isBad = Math.random() < 0.26;
+        itemsA.push({
+          x: 24 + Math.random() * 500,
+          y: 0,
+          speed: 2.4 + Math.random() * 1.5,
+          bad: isBad
+        });
+      }
+
+      // Glowing Basket
+      ctxA.fillStyle = '#FFD166';
+      ctxA.fillRect(playerAX, 192, 46, 22);
+      ctxA.strokeStyle = '#FF5CA8';
+      ctxA.lineWidth = 2;
+      ctxA.strokeRect(playerAX, 192, 46, 22);
+
+      itemsA.forEach(item => {
+        item.y += item.speed;
+        if (item.bad) {
+          ctxA.fillStyle = '#7BF1F9';
+          ctxA.fillRect(item.x, item.y - 12, 42, 16);
+          ctxA.fillStyle = '#1B0F33';
+          ctxA.font = '8px "Press Start 2P"';
+          ctxA.fillText('READ', item.x + 5, item.y);
+        } else {
+          ctxA.fillStyle = '#FF5CA8';
+          ctxA.font = '20px "Press Start 2P"';
+          ctxA.fillText('♥', item.x, item.y);
+        }
+
+        if (item.y > 186 && item.y < 218 && item.x + 24 > playerAX && item.x < playerAX + 46) {
+          item.y = 999;
+          if (item.bad) {
+            heartsCaughtA = Math.max(0, heartsCaughtA - 1);
+            playSfx('hiss');
+          } else {
+            heartsCaughtA = Math.min(7, heartsCaughtA + 1);
+            playSfx('heart');
+          }
+          document.getElementById('score-game-a').textContent = `HEARTS: ${heartsCaughtA} / 7`;
+          if (heartsCaughtA >= 7) {
+            playSfx('fanfare');
+            document.getElementById('win-banner-a').classList.remove('hidden');
+            markGameStar('A');
+          }
+        }
+      });
+
+      itemsA = itemsA.filter(i => i.y < 245);
+      arcadeAnimId = requestAnimationFrame(loopGameA);
+    }
+
+    // --- GAME B: DON'T FALL ASLEEP ---
+    const canvasB = document.getElementById('canvas-b');
+    const ctxB = canvasB.getContext('2d');
+    let playerBX = 260;
+    let obstaclesB = [];
+    let startTimeB = 0;
+    let runningB = false;
+    let lastMilestoneB = 0;
+
+    function shiftPlayerB(dx) {
+      playerBX = Math.max(12, Math.min(514, playerBX + dx));
+    }
+
+    function initGameB() {
+      playerBX = 260;
+      obstaclesB = [];
+      startTimeB = performance.now();
+      lastMilestoneB = 0;
+      runningB = true;
+      document.getElementById('status-banner-b').textContent = 'Dodge ZZZ clouds & grab ☕ espresso shots!';
+      if (arcadeAnimId) cancelAnimationFrame(arcadeAnimId);
+      loopGameB();
+    }
+
+    function loopGameB() {
+      if (currentAct !== 2 || activeArcade !== 'B' || !runningB) return;
+      ctxB.clearRect(0, 0, 560, 230);
+
+      const elapsed = (performance.now() - startTimeB) / 1000;
+      document.getElementById('timer-game-b').textContent = `AWAKE: ${Math.min(12, elapsed).toFixed(1)}s / 12s`;
+
+      if (Math.floor(elapsed / 3) > lastMilestoneB && elapsed < 12) {
+        lastMilestoneB = Math.floor(elapsed / 3);
+        playSfx('heart');
+        document.getElementById('status-banner-b').textContent = `"Emptik behaviour detected." (${lastMilestoneB * 3}s awake!)`;
+      }
+
+      if (elapsed >= 12) {
+        runningB = false;
+        playSfx('fanfare');
+        document.getElementById('status-banner-b').textContent = '★ 12.0s SURVIVED! "Emptik behaviour detected." (Certified Night Owl)';
+        markGameStar('B');
+        return;
+      }
+
+      if (Math.random() < 0.055) {
+        const isCoffee = Math.random() < 0.22;
+        obstaclesB.push({
+          x: 16 + Math.random() * 490,
+          y: 0,
+          speed: 2.8 + Math.random() * 2,
+          coffee: isCoffee
+        });
+      }
+
+      // Emptik Avatar
+      ctxB.fillStyle = '#FFD166';
+      ctxB.fillRect(playerBX, 188, 34, 30);
+      ctxB.fillStyle = '#1B0F33';
+      ctxB.fillRect(playerBX + 7, 196, 5, 5);
+      ctxB.fillRect(playerBX + 21, 196, 5, 5);
+
+      for (const ob of obstaclesB) {
+        ob.y += ob.speed;
+        if (ob.coffee) {
+          ctxB.font = '18px sans-serif';
+          ctxB.fillText('☕', ob.x, ob.y);
+        } else {
+          ctxB.fillStyle = '#EBB8FF';
+          ctxB.fillRect(ob.x, ob.y - 16, 46, 22);
+          ctxB.fillStyle = '#1B0F33';
+          ctxB.font = '10px "Press Start 2P"';
+          ctxB.fillText('ZZZ', ob.x + 8, ob.y);
+        }
+
+        if (ob.y > 186 && ob.y < 220 && ob.x + 36 > playerBX && ob.x < playerBX + 34) {
+          if (ob.coffee) {
+            ob.y = 999;
+            startTimeB -= 1200; // +1.2s espresso boost!
+            playSfx('heart');
+            document.getElementById('status-banner-b').textContent = '☕ ESPRESSO BOOST! +1.2s stamina!';
+          } else {
+            runningB = false;
+            playSfx('hiss');
+            document.getElementById('status-banner-b').textContent = `A ZZZ cloud got you at ${elapsed.toFixed(1)}s! Hit START / RETRY.`;
+            return;
+          }
+        }
+      }
+
+      obstaclesB = obstaclesB.filter(o => o.y < 245);
+      arcadeAnimId = requestAnimationFrame(loopGameB);
+    }
+
+    // --- GAME C: FIND NIDHEELLA (LANTERN FOG MAZE) ---
+    const canvasC = document.getElementById('canvas-c');
+    const ctxC = canvasC.getContext('2d');
+    const mazeLayout = [
+      [0, 0, 1, 0, 0, 0, 0, 0, 0],
+      [1, 0, 1, 0, 1, 1, 1, 1, 0],
+      [0, 0, 0, 0, 1, 0, 0, 0, 0],
+      [0, 1, 1, 1, 1, 0, 1, 1, 1],
+      [0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [1, 1, 0, 1, 1, 1, 1, 1, 0],
+      [0, 0, 0, 1, 0, 0, 0, 0, 0],
+      [0, 1, 1, 1, 0, 1, 1, 1, 0],
+      [0, 0, 0, 0, 0, 1, 0, 0, 0]
+    ];
+    let mazePlayer = { x: 0, y: 0 };
+    const mazeTarget = { x: 8, y: 8 };
+
+    function initGameC() {
+      mazePlayer = { x: 0, y: 0 };
+      document.getElementById('win-banner-c').classList.add('hidden');
+      renderMazeC();
+    }
+
+    function renderMazeC() {
+      const cell = 30;
+      ctxC.clearRect(0, 0, 270, 270);
+
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const dist = Math.hypot(c - mazePlayer.x, r - mazePlayer.y);
+          const nearGoal = Math.hypot(c - mazeTarget.x, r - mazeTarget.y) <= 1.5;
+
+          if (dist <= 2.35 || nearGoal) {
+            ctxC.fillStyle = mazeLayout[r][c] === 1 ? '#361E63' : '#FFF9F2';
+          } else {
+            ctxC.fillStyle = '#140B26'; // Night fog
+          }
+          ctxC.fillRect(c * cell, r * cell, cell, cell);
+          ctxC.strokeStyle = 'rgba(255, 92, 168, 0.22)';
+          ctxC.strokeRect(c * cell, r * cell, cell, cell);
+        }
+      }
+
+      // Nidheella under starlight tree
+      ctxC.fillStyle = '#FF5CA8';
+      ctxC.fillRect(mazeTarget.x * cell + 4, mazeTarget.y * cell + 4, 22, 22);
+      ctxC.fillStyle = '#FFF9F2';
+      ctxC.font = '13px "Press Start 2P"';
+      ctxC.fillText('♥', mazeTarget.x * cell + 8, mazeTarget.y * cell + 22);
+
+      // Emptik with warm lantern glow
+      ctxC.fillStyle = '#FFD166';
+      ctxC.fillRect(mazePlayer.x * cell + 5, mazePlayer.y * cell + 5, 20, 20);
+    }
+
+    function stepMaze(dx, dy) {
+      const nx = mazePlayer.x + dx;
+      const ny = mazePlayer.y + dy;
+      if (nx < 0 || nx > 8 || ny < 0 || ny > 8) return;
+      if (mazeLayout[ny][nx] === 1) return;
+      playSfx('click');
+      mazePlayer = { x: nx, y: ny };
+      renderMazeC();
+      if (mazePlayer.x === mazeTarget.x && mazePlayer.y === mazeTarget.y) {
+        playSfx('fanfare');
+        document.getElementById('win-banner-c').classList.remove('hidden');
+        markGameStar('C');
+      }
+    }
+
+    // Keyboard controls for Acts 1 & 2
+    window.addEventListener('keydown', (e) => {
+      if (currentAct === 1) {
+        if (e.key === 'ArrowLeft' || e.key === 'a') nudgeRooftopPlayer(-24);
+        if (e.key === 'ArrowRight' || e.key === 'd') nudgeRooftopPlayer(24);
+      } else if (currentAct === 2) {
+        if (activeArcade === 'A') {
+          if (e.key === 'ArrowLeft' || e.key === 'a') shiftPlayerA(-32);
+          if (e.key === 'ArrowRight' || e.key === 'd') shiftPlayerA(32);
+        } else if (activeArcade === 'B') {
+          if (e.key === 'ArrowLeft' || e.key === 'a') shiftPlayerB(-34);
+          if (e.key === 'ArrowRight' || e.key === 'd') shiftPlayerB(34);
+        } else if (activeArcade === 'C') {
+          if (e.key === 'ArrowUp' || e.key === 'w') { e.preventDefault(); stepMaze(0, -1); }
+          if (e.key === 'ArrowDown' || e.key === 's') { e.preventDefault(); stepMaze(0, 1); }
+          if (e.key === 'ArrowLeft' || e.key === 'a') { e.preventDefault(); stepMaze(-1, 0); }
+          if (e.key === 'ArrowRight' || e.key === 'd') { e.preventDefault(); stepMaze(1, 0); }
+        }
+      }
+    });
+
+    // =========================================================
+    // 5. ACT 3: 3:42 AM DOOMSCROLL REEL & THE LETTER
+    // =========================================================
+    const reelDeck = [
+      {
+        kind: 'meme',
+        badge: '3:19 AM FEED',
+        icon: '📱✨',
+        title: 'POV: Two people who said "I’m sleeping early tonight" at 11 PM are still sending reels at 3:42 AM.',
+        caption: 'Sleep schedule: 0% • Shared braincell: 100%'
+      },
+      {
+        kind: 'meme',
+        badge: 'LATE NIGHT QUEUE',
+        icon: '🎧🌙',
+        title: 'Sharing songs, random thoughts, and half-asleep jokes while the rest of the city is completely offline.',
+        caption: 'My favorite part of every night'
+      },
+      {
+        kind: 'meme',
+        badge: 'ONE MORE SCROLL...',
+        icon: '💌🐈',
+        title: 'You scrolled all the way to the bottom of the internet. There is only one thing left here.',
+        caption: 'Tap "SCROLL ▼" to open it'
+      },
+      {
+        kind: 'letter'
+      }
+    ];
+
+    let currentReel = 0;
+    let letterRevealTimer = null;
+
+    function renderReelCard() {
+      const item = reelDeck[currentReel];
+      document.getElementById('reel-counter').textContent = `REEL ${currentReel + 1} / ${reelDeck.length}`;
+      const stage = document.getElementById('reel-stage');
+      const card = document.getElementById('reel-deck-card');
+
+      if (letterRevealTimer) clearInterval(letterRevealTimer);
+
+      if (item.kind === 'meme') {
+        setMusicMood('chill', '♪ 3AM Lo-Fi Rhodes');
+        card.style.boxShadow = '7px 7px 0 #FF5CA8';
+        stage.style.background = 'linear-gradient(180deg, #FFF9F2 0%, #F6E6FF 100%)';
+        stage.innerHTML = `
+          <div class="inline-block self-start bg-[#FFD166] border-2 border-[#1B0F33] rounded px-2.5 py-1 font-pixel text-[8px]">
+            ${item.badge}
+          </div>
+          <div class="my-auto text-center space-y-4 py-6">
+            <div class="text-5xl animate-bob">${item.icon}</div>
+            <p class="font-body font-bold text-lg sm:text-xl text-[#1B0F33] leading-snug">
+              ${item.title}
+            </p>
+            <p class="font-vt text-2xl text-[#E6398A]">
+              ${item.caption}
+            </p>
+          </div>
+          <div class="text-center font-pixel text-[8px] text-[#5E4785]">
+            SWIPE OR TAP "SCROLL ▼"
+          </div>
+        `;
+      } else {
+        // Emotional Harmonic Swell + Falling Starlight Petals
+        setMusicMood('swell', '♪ Emotional Harmonic Swell ♥');
+        launchParticles('petals', 45);
+        card.style.boxShadow = '0 0 38px rgba(255, 209, 102, 0.7), 7px 7px 0 #FF5CA8';
+        stage.style.background = 'radial-gradient(circle at top, #FFF6EB 0%, #FFE4F2 100%)';
+
+        const paragraphs = [
+          "I don't really know how to make this sound cool, so I'm just going to say it.",
+          "Somewhere between our random conversations, our questionable sleep schedules and all that endless scrolling, you became someone really special to me.",
+          "I don't think we need some extraordinary story or a hundred memories to make something meaningful.",
+          "I just know that I like having you in my little corner of the world.",
+          `<span class="block text-base sm:text-lg font-extrabold text-[#E6398A] pt-1">And well...<br>I love you, Aryan.<br>More than this very unnecessarily complicated website can explain.</span>`,
+          `<span class="block font-extrabold text-[#1B0F33] pt-1">Yours,<br>Nidheella ♡</span>`,
+          `<span class="block text-xs font-semibold text-[#5E4785] border-t border-dashed border-[#1B0F33]/25 pt-2">P.S. Please appreciate the amount of effort that went into this. The cat has been working overtime.</span>`
+        ];
+
+        stage.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="bg-[#FF5CA8] text-white border-2 border-[#1B0F33] rounded px-2.5 py-1 font-pixel text-[8px]">
+              ♥ FOR ARYAN
+            </span>
+            <button onclick="revealAllLetterLines()" id="instant-letter-btn" class="font-pixel text-[8px] underline text-[#5E4785] cursor-pointer">
+              READ FULL LETTER
+            </button>
+          </div>
+          <div id="letter-body-lines" class="bg-white/95 border-2 border-[#1B0F33] rounded-lg p-4 space-y-2.5 text-sm sm:text-[15px] font-semibold text-[#1B0F33] leading-relaxed shadow-[4px_4px_0_#FFD166]">
+            ${paragraphs.map((p, idx) => `<p class="letter-line opacity-0 translate-y-2 transition-all duration-500" data-line="${idx}">${p}</p>`).join('')}
+          </div>
+        `;
+
+        let lineIdx = 0;
+        const lines = stage.querySelectorAll('.letter-line');
+        const showNext = () => {
+          if (lineIdx < lines.length) {
+            lines[lineIdx].classList.remove('opacity-0', 'translate-y-2');
+            lineIdx++;
+          } else {
+            clearInterval(letterRevealTimer);
+          }
+        };
+        showNext();
+        letterRevealTimer = setInterval(showNext, 650);
+      }
+    }
+
+    function revealAllLetterLines() {
+      if (letterRevealTimer) clearInterval(letterRevealTimer);
+      document.querySelectorAll('.letter-line').forEach(el => {
+        el.classList.remove('opacity-0', 'translate-y-2');
+      });
+    }
+
+    function changeReel(dir) {
+      playSfx('click');
+      currentReel = (currentReel + dir + reelDeck.length) % reelDeck.length;
+      renderReelCard();
+    }
+
+    function heartReel() {
+      playSfx('heart');
+      launchParticles('hearts', 18);
+      const btn = document.getElementById('reel-heart-btn');
+      btn.textContent = '♥ LOVED!';
+      setTimeout(() => { btn.textContent = '♥ DOUBLE-TAP'; }, 900);
+    }
+
+    // =========================================================
+    // 6. ACT 4: THE CAT REJECTION DEPARTMENT 🐈
+    // =========================================================
+    let rejectionAttempts = 0;
+    const catSassyLines = [
+      'HOW DARE YOU?!',
+      'THE AUDACITY?!',
+      'ERROR 404: REJECTION NOT SUPPORTED!',
+      'I WORKED OVERTIME FOR THIS!',
+      'NICE TRY, EMPTIK. CLICK YES!'
+    ];
+
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+      rejectionAttempts++;
+      playSfx('hiss');
+
+      const arena = document.getElementById('cat-arena');
+      const noBtn = document.getElementById('no-dodge-btn');
+      const yesBtn = document.getElementById('yes-accept-btn');
+      const dialogue = document.getElementById('cat-dialogue-box');
+      const catSvg = document.getElementById('cat-officer-svg');
+
+      // Rage mode visuals on the bureaucratic cat
+      document.getElementById('cat-angry-brows').classList.remove('hidden');
+      document.getElementById('cat-eye-l').setAttribute('fill', '#FF3B30');
+      document.getElementById('cat-eye-r').setAttribute('fill', '#FF3B30');
+
+      dialogue.style.backgroundColor = '#FF4B9E';
+      dialogue.style.color = '#FFF9F2';
+      dialogue.textContent = catSassyLines[(rejectionAttempts - 1) % catSassyLines.length];
+
+      catSvg.classList.remove('animate-cat-rage');
+      void catSvg.offsetWidth;
+      catSvg.classList.add('animate-cat-rage');
+
+      // Safely teleport No button within arena bounds
+      const rect = arena.getBoundingClientRect();
+      const maxLeft = Math.max(24, rect.width - 120);
+      const maxTop = Math.max(24, rect.height - 64);
+      const nextLeft = Math.floor(18 + Math.random() * (maxLeft - 18));
+      const nextTop = Math.floor(18 + Math.random() * (maxTop - 18));
+
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = `${nextLeft}px`;
+      noBtn.style.top = `${nextTop}px`;
+
+      const grow = Math.min(1.42, 1 + rejectionAttempts * 0.08);
+      yesBtn.style.transform = `scale(${grow})`;
+    }
+
+    function handleYesAccepted() {
+      playSfx('fanfare');
+      setMusicMood('celebrate', '♪ Celebration Chimes ♥');
+      launchParticles('hearts', 85);
+
+      document.getElementById('no-dodge-btn').classList.add('hidden');
+      document.getElementById('cat-angry-brows').classList.add('hidden');
+      document.getElementById('cat-heart-eyes').classList.remove('hidden');
+
+      const dialogue = document.getElementById('cat-dialogue-box');
+      dialogue.style.backgroundColor = '#7BF1F9';
+      dialogue.style.color = '#1B0F33';
+      dialogue.textContent = 'PURRRFECT! APPLICATION APPROVED ♥';
+
+      document.getElementById('cat-approved-banner').classList.remove('hidden');
+    }
+
+    // =========================================================
+    // 7. ACT 5: FORTUNE COOKIE MACHINE & RETRO GUESTBOOK
+    // =========================================================
+    const fortuneList = [
+      '"Someone thinks you\'re ridiculously cute."',
+      '"Forecast: 100% chance of staying up till 4 AM talking to Nidheella."',
+      '"You have unlocked: Permanent VIP status in her little corner of the world."',
+      '"Warning: Excessive affection and random reels incoming."',
+      '"The Cat Rejection Department has permanently shredded your No button."'
+    ];
+    let fortunePointer = 0;
+
+    function crackFortune() {
+      playSfx('heart');
+      const box = document.getElementById('fortune-cookie-box');
+      box.classList.remove('animate-cookie-shake');
+      void box.offsetWidth;
+      box.classList.add('animate-cookie-shake');
+
+      fortunePointer = (fortunePointer + 1) % fortuneList.length;
+      document.getElementById('fortune-output').textContent = fortuneList[fortunePointer];
+    }
+
+    let activeStamp = '♥';
+    const starterGuestbook = [
+      {
+        stamp: '🐾',
+        message: 'Overtime shift officially complete. Take good care of Nidheella!',
+        sig: '~ Cat Rejection Dept. Desk #01'
+      }
+    ];
+
+    function pickStamp(stamp) {
+      playSfx('click');
+      activeStamp = stamp;
+      document.querySelectorAll('.gb-stamp').forEach(btn => {
+        btn.style.backgroundColor = btn.textContent.trim() === stamp ? '#FFD166' : '#FFFFFF';
+      });
+    }
+
+    function initGuestbook() {
+      let entries = starterGuestbook;
+      try {
+        const stored = JSON.parse(localStorage.getItem('emptik_os_guestbook_v2'));
+        if (Array.isArray(stored) && stored.length > 0) entries = stored;
+      } catch (e) {}
+      renderGuestbookWall(entries);
+    }
+
+    function renderGuestbookWall(entries) {
+      const wall = document.getElementById('guestbook-wall');
+      wall.innerHTML = entries.map(entry => `
+        <div class="bg-white border-2 border-[#1B0F33] rounded-lg p-3 flex items-start gap-3 shadow-[3px_3px_0_#FFD166]">
+          <span class="w-9 h-9 bg-[#FFE1F0] border-2 border-[#1B0F33] rounded flex items-center justify-center text-sm shrink-0 animate-bob">
+            ${entry.stamp}
+          </span>
+          <div class="space-y-0.5">
+            <p class="text-sm font-bold text-[#1B0F33]">${entry.message}</p>
+            <div class="font-pixel text-[8px] text-[#E6398A]">${entry.sig}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addGuestbookEntry() {
+      const box = document.getElementById('guestbook-input');
+      const text = box.value.trim();
+      if (!text) return;
+      playSfx('fanfare');
+      launchParticles('hearts', 25);
+
+      const sig = document.getElementById('guestbook-signature').value;
+      let entries = [...starterGuestbook];
+      try {
+        const stored = JSON.parse(localStorage.getItem('emptik_os_guestbook_v2'));
+        if (Array.isArray(stored) && stored.length > 0) entries = stored;
+      } catch (e) {}
+
+      entries.unshift({ stamp: activeStamp, message: text, sig });
+      try { localStorage.setItem('emptik_os_guestbook_v2', JSON.stringify(entries)); } catch (e) {}
+      box.value = '';
+      renderGuestbookWall(entries);
+    }
+
+    function copyKeepsakeNote() {
+      const typed = document.getElementById('guestbook-input').value.trim();
+      const sig = document.getElementById('guestbook-signature').value;
+      const keepsake = typed
+        ? `${activeStamp} "${typed}" ${sig} (3:42 AM // Approved by the Cat Dept.)`
+        : `♥ "I love you too, Nidheella! Yes, obviously." ${sig}`;
+
+      const helper = document.createElement('textarea');
+      helper.value = keepsake;
+      document.body.appendChild(helper);
+      helper.select();
+      document.execCommand('copy');
+      document.body.removeChild(helper);
+
+      playSfx('heart');
+      const btn = document.getElementById('copy-keepsake-btn');
+      btn.textContent = 'COPIED TO SEND HER! ♥';
+      setTimeout(() => { btn.textContent = 'COPY KEEPSAKE NOTE TO SEND HER'; }, 1800);
+    }
+
+    // =========================================================
+    // 8. FULLSCREEN STARLIGHT PETALS & CELEBRATION PARTICLES
+    // =========================================================
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    function launchParticles(mode, count) {
+      const palette = ['#FF5CA8', '#FFD166', '#7BF1F9', '#EBB8FF', '#FF8AC2'];
+      for (let i = 0; i < count; i++) {
+        if (mode === 'petals') {
+          particles.push({
+            x: Math.random() * fxCanvas.width,
+            y: -20 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: 1.2 + Math.random() * 1.6,
+            size: 6 + Math.random() * 5,
+            color: palette[i % palette.length],
+            life: 240,
+            gravity: 0
+          });
+        } else {
+          particles.push({
+            x: fxCanvas.width * (0.25 + Math.random() * 0.5),
+            y: fxCanvas.height * 0.45,
+            vx: (Math.random() - 0.5) * 11,
+            vy: -5 - Math.random() * 8,
+            size: 8 + Math.random() * 6,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            life: 130 + Math.random() * 40,
+            gravity: 0.22
+          });
+        }
+      }
+      requestAnimationFrame(stepParticles);
+    }
+
+    function stepParticles() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.life--;
+        fxCtx.fillStyle = p.color;
+        fxCtx.fillRect(p.x, p.y, p.size, p.size);
+      });
+      particles = particles.filter(p => p.life > 0);
+      if (particles.length > 0) requestAnimationFrame(stepParticles);
+    }
+
+    // Initialize default canvas & guestbook state
+    drawRooftopScene();
+    initGuestbook();
+  </script>
+</body>
+</html>
